@@ -1,3 +1,7 @@
+![Logo](docs/images/CraterDogLogo.png)
+
+The web service interfaces that make up the Bali Nebula™ implement strict semantics to maintain consistency and security across all service access points. Not every resource belonging to every service implements all of the following HTTP method types, and will respond with a status 405, method not allowed, if an attempt is made to call an unsupported method. Otherwise, the semantics of each method type is as follows.
+
 ### HEAD Method
 This method is used to check whether or not the resource specified in the URI currently exists. The response contains no body and the resulting status code maps to a boolean value:
  * Status 200 - the resource exists (maps to `true`)
