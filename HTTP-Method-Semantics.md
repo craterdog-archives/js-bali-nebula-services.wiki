@@ -24,7 +24,8 @@ not allow public access
 This method attempts to create the resource specified in the URI. If the resource already exists, a conflict
 error status is returned, otherwise the resource is created using the state provided in the request body. In either case, there is no body in the response:
  * Status 201 - the resource has been created
- * Status 409 - the resource resource already exists, no updates were made
+ * Status 409 - the resource resource already exists or if it were created a constraint would be violated, so
+the resource was not created
  * Status 401 - the account making the request has **not** been authenticated and is not allowed to create new
 resources
 
