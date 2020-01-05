@@ -48,3 +48,11 @@ deleted resource)
 resources
  * Status 403 - the account making the request has been authenticated but is not allowed to delete the resource
 
+### Semantics
+The following diagram shows the method semantics in three dimensions:
+ * Whether or not the resource exists.
+ * Whether or not the client has been authenticated.
+ * Whether or not the desired resource allows access to the client.
+
+![Logo](docs/images/HTTPWebServiceMethods.png)
+
