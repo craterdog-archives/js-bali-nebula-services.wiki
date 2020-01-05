@@ -1,58 +1,72 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
-The web service interfaces that make up the Bali Nebula™ implement strict semantics to maintain consistency and security across all service access points. Not every resource belonging to every service implements all of the following HTTP method types, and will respond with a status 405, method not allowed, if an attempt is made to call an unsupported method. Otherwise, the semantics of each method type is as follows.
+The web service interfaces that make up the Bali Nebula™ implement strict semantics to maintain consistency
+and security across all service access points. Not every document belonging to every service implements all
+of the following HTTP method types, and will respond with a status 405 (Method Not Allowed), if an attempt is
+made to call an unsupported method. Otherwise, the semantics of each method type is as follows.
 
 ### HEAD Method
-This method is used to check whether or not the resource specified in the URI currently exists. The response contains no body and the resulting status code maps to a boolean value:
- * Status 200 - the resource exists (maps to `true`)
- * Status 404 - the resource does not currently exist (maps to `false`)
- * Status 401 - the account making the request has **not** been authenticated and the resource, if it exists, does
-not allow public access
- * Status 403 - the account making the request has been authenticated but is not allowed to access the resource (note, this leaks the existence of the resource to an **authenticated** account only)
+This method is used to check whether or not the document specified in the URI currently exists. The response
+may be mapped to a boolean value:
+ * Status 200 - The document exists (maps to `true`).  The response body contains a citation to the
+document.
+ * Status 404 - The document does not currently exist (maps to `false`). The response body is empty.
+ * Status 401 - The client making the request has **not** been authenticated and the document, if it exists,
+does not allow public access. The response body contains a description of the error.
+ * Status 403 - The client making the request has been authenticated but is not allowed to access the
+document. The response body contains a description of the error. _Note, this only leaks the existence of the
+document to an **authenticated** client_.
 
 ### GET Method
-This method returns the current state of the resource specified in the URI. If the resource does not exist
-the response contains no body, otherwise the body contains the current state of the resource. The resulting
-status code must be the same as if the same request was made using the HEAD method:
- * Status 200 - the resource exists (the body contains the current state of the resource)
- * Status 404 - the resource does not currently exist (there is no body in the response)
- * Status 401 - the account making the request has **not** been authenticated and the resource, if it exists, does
-not allow public access
- * Status 403 - the account making the request has been authenticated but is not allowed to access the resource (note, this leaks the existence of the resource to an **authenticated** account only)
+This method returns the document specified in the URI. If the document does not exist the body is empty.
+The resulting status code must be the same as if the same request was made using the HEAD method:
+ * Status 200 - The document exists and the client is allowed to access it. The response body contains the
+current version of the document.
+ * Status 404 - The document does not currently exist and the response body is empty.
+ * Status 401 - The client making the request has **not** been authenticated and the document, if it exists,
+does not allow public access. The response body contains a description of the error.
+ * Status 403 - The client making the request has been authenticated but is not allowed to access the
+document. The response body contains a description of the error. _Note, this only leaks the existence of the
+document to an **authenticated** client_.
 
 ### POST Method
-This method attempts to create the resource specified in the URI. If the resource already exists, a conflict
-error status is returned, otherwise the resource is created using the state provided in the request body. In either case, there is no body in the response:
- * Status 201 - the resource has been created
- * Status 409 - the resource resource already exists or if it were created a constraint would be violated, so
-the resource was not created
- * Status 401 - the account making the request has **not** been authenticated and is not allowed to create new
-resources
+This method attempts to create the document specified in the URI. If the document already exists, a conflict
+error status is returned. Otherwise, the document is created using the contents of the request body.
+ * Status 201 - The document has been created and the response body contains a citation to the new document.
+ * Status 409 - The document document already exists or if it were created a constraint would be violated.
+The response body contains a description of the error.
+ * Status 401 - The client making the request has **not** been authenticated and is not allowed to create
+new documents. The response body contains a description of the error.
 
 ### PUT Method
-This method attempts to update the resource specified in the URI. If the resource does not yet exist it is created, otherwise the resource is updated using the new state provided in the request body. In either case,
-there is no body in the response:
- * Status 201 - the resource has been created
- * Status 204 - the resource resource already exists and was updated
- * Status 401 - the account making the request has **not** been authenticated and is not allowed to update
-resources
- * Status 403 - the account making the request has been authenticated but is not allowed to update the resource
+This method attempts to update the document specified in the URI. If the document does not yet exist it is
+created, otherwise the document is updated using the contents of the request body. In either case, the
+response body contains a citation to the latest version of the document.
+ * Status 201 - The document has been created and the response body contains a citation to the new document.
+ * Status 204 - The existing document was updated and the response body contains a citation to the new version.
+ * Status 401 - The client making the request has **not** been authenticated and is not allowed to update
+documents. The response body contains a description of the error.
+ * Status 403 - The client making the request has been authenticated but is not allowed to update the
+document. The response body contains a description of the error. _Note, this only leaks the existence of the
+document to an **authenticated** client_.
 
 ### DELETE Method
-This method attempts to delete the resource specified in the URI. If the resource does not exist, this method
-does nothing, otherwise the deleted resource is returned in the body of the response:
- * Status 200 - the resource was successfully deleted (the body of the response contains the last state of the
-deleted resource)
- * Status 404 - the resource does not currently exist (there is no body in the response)
- * Status 401 - the account making the request has **not** been authenticated and is not allowed to delete
-resources
- * Status 403 - the account making the request has been authenticated but is not allowed to delete the resource
+This method attempts to delete the document specified in the URI. If the document does not exist, this method
+does nothing. Otherwise, the document is permanently deleted.
+ * Status 200 - The document was successfully deleted. The body of the response contains the last version of
+the deleted document.
+ * Status 404 - The document did not exist. The response body contains a description of the error.
+ * Status 401 - The client making the request has **not** been authenticated and is not allowed to delete
+documents. The response body contains a description of the error.
+ * Status 403 - The client making the request has been authenticated but is not allowed to delete the
+document. The response body contains a description of the error. _Note, this only leaks the existence of the
+document to an **authenticated** client_.
 
 ### Semantics
 The following diagram shows the method semantics in three dimensions:
- * Whether or not the resource exists.
+ * Whether or not the document exists.
  * Whether or not the client has been authenticated.
- * Whether or not the desired resource allows access to the client.
+ * Whether or not the desired document allows access to the client.
 
 ![Logo](docs/images/HTTPWebServiceMethods.png)
 
