@@ -7,9 +7,9 @@ made to call an unsupported method on a resource.
 
 ### Semantics
 The following diagram shows the method semantics for accessing Bali documents across three dimensions:
- * Whether or not the document exists.
- * Whether or not the client has been authenticated.
- * Whether or not the desired document allows access to the client.
+ * _Whether or not the document exists._
+ * _Whether or not the client has been authenticated._
+ * _Whether or not the desired document allows access to the client._
 
 ![Logo](docs/images/HTTPWebServiceMethods.png)
 
