@@ -1,9 +1,19 @@
 ![Logo](docs/images/CraterDogLogo.png)
 
 The web service interfaces that make up the Bali Nebula™ implement strict semantics to maintain consistency
-and security across all service access points. Not every document belonging to every service implements all
-of the following HTTP method types, and will respond with a status 405 (Method Not Allowed), if an attempt is
-made to call an unsupported method. Otherwise, the semantics of each method type is as follows.
+and security across all service access points. Not every resource type belonging to every service implements
+all HTTP method types. A service will respond with a status 405 (Method Not Allowed), if an attempt is
+made to call an unsupported method on a resource.
+
+### Semantics
+The following diagram shows the method semantics for accessing Bali documents across three dimensions:
+ * Whether or not the document exists.
+ * Whether or not the client has been authenticated.
+ * Whether or not the desired document allows access to the client.
+
+![Logo](docs/images/HTTPWebServiceMethods.png)
+
+Details of the resulting status codes and bodies for each method in each dimension are covered next.
 
 ### HEAD Method
 This method is used to check whether or not the document specified in the URI currently exists. The response
@@ -61,12 +71,3 @@ documents. The response body contains a description of the error.
  * Status 403 - The client making the request has been authenticated but is not allowed to delete the
 document. The response body contains a description of the error. _Note, this only leaks the existence of the
 document to an **authenticated** client_.
-
-### Semantics
-The following diagram shows the method semantics in three dimensions:
- * Whether or not the document exists.
- * Whether or not the client has been authenticated.
- * Whether or not the desired document allows access to the client.
-
-![Logo](docs/images/HTTPWebServiceMethods.png)
-
