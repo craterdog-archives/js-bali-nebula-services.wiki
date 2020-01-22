@@ -53,7 +53,8 @@ This method is used to check whether or not the document specified in the URI cu
 may be mapped to a boolean value:
  * **Status 200** - The document exists (maps to `true`).  The response body contains a citation to the
 document.
- * **Status 404** - The document does not currently exist (maps to `false`). The response body is empty.
+ * **Status 404** - The document does not currently exist (maps to `false`). The response body contains a
+description of the error.
  * **Status 401** - The client making the request has **not** been authenticated and the document, if it exists,
 does not allow public access. The response body contains a description of the error.
  * **Status 403** - The client making the request has been authenticated but is not allowed to access the
@@ -65,7 +66,7 @@ This method returns the document specified in the URI. If the document does not 
 The resulting status code must be the same as if the same request was made using the HEAD method:
  * **Status 200** - The document exists and the client is allowed to access it. The response body contains the
 current version of the document.
- * **Status 404** - The document does not currently exist and the response body is empty.
+ * **Status 404** - The document does not currently exist. The response body contains a description of the error.
  * **Status 401** - The client making the request has **not** been authenticated and the document, if it exists,
 does not allow public access. The response body contains a description of the error.
  * **Status 403** - The client making the request has been authenticated but is not allowed to access the
