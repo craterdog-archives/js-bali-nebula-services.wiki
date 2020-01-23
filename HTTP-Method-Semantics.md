@@ -29,7 +29,7 @@ This method attempts to update the document specified in the URI. If the documen
 created, otherwise the document is updated using the contents of the request body. In either case, the
 response body contains a citation to the latest version of the document.
  * **Status 201** - The document has been created and the response body contains a citation to the new document.
- * **Status 204** - The existing document was updated and the response body contains a citation to the new version.
+ * **Status 200** - The existing document was updated and the response body contains a citation to the new version.
  * **Status 401** - The client making the request has **not** been authenticated and is not allowed to update
 documents. The response body contains a description of the error.
  * **Status 403** - The client making the request has been authenticated but is not allowed to update the
