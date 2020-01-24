@@ -7,7 +7,7 @@ made to call an unsupported method on a resource.
 
 ### Semantics
 The following diagram shows the method semantics for accessing Bali documents across three dimensions:
- * _Whether or not the document exists._
+ * _Whether or not the document already exists._
  * _Whether or not the client has been authenticated._
  * _Whether or not the desired document allows access to the client._
 
@@ -50,16 +50,14 @@ document to an **authenticated** client_.
 
 ### HEAD Method
 This method is used to check whether or not the document specified in the URI currently exists. The response
-may be mapped to a boolean value:
- * **Status 200** - The document exists (maps to `true`).  The response body contains a citation to the
+body is always empty.  The response status code may be mapped to a boolean value:
+ * **Status 200** - The document exists (maps to `true`).
 document.
- * **Status 404** - The document does not currently exist (maps to `false`). The response body contains a
-description of the error.
+ * **Status 404** - The document does not currently exist (maps to `false`).
  * **Status 401** - The client making the request has **not** been authenticated and the document, if it exists,
-does not allow public access. The response body contains a description of the error.
+does not allow public access.
  * **Status 403** - The client making the request has been authenticated but is not allowed to access the
-document. The response body contains a description of the error. _Note, this only leaks the existence of the
-document to an **authenticated** client_.
+document. _Note, this only leaks the existence of the document to an **authenticated** client_.
 
 ### GET Method
 This method returns the document specified in the URI. If the document does not exist the body is empty.
