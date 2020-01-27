@@ -7,8 +7,8 @@ made to call an unsupported method on a resource.
 
 ### Semantics
 The following diagram shows the method semantics for accessing Bali documents across three dimensions:
- * _Whether or not the document already exists._
  * _Whether or not the client has been authenticated._
+ * _Whether or not the document already exists, and if so whether it is mutable._
  * _Whether or not the desired document allows access to the client._
 
 ![Logo](docs/images/HTTPWebServiceMethods.png)
@@ -16,20 +16,23 @@ The following diagram shows the method semantics for accessing Bali documents ac
 Details of the resulting status codes and bodies for each method in each dimension are covered next.
 
 ### POST Method
-This method attempts to create the document specified in the URI. If the document already exists, a conflict
-error status is returned. Otherwise, the document is created using the contents of the request body.
+This method attempts to create a new document that is subordinate and managed by the resource specified by
+the URI. If the resource does not exist an error status is returned. Otherwise, the document is created
+using the contents of the request body.
  * **Status 201** - The document has been created and the response body contains a citation to the new document.
- * **Status 409** - The document document already exists or if it were created a constraint would be violated.
-The response body contains a description of the error.
+ * **Status 404** - The resource specified by the URI does not exist. The response body contains a description
+of the error.
  * **Status 401** - The client making the request has **not** been authenticated and is not allowed to create
 new documents. The response body contains a description of the error.
 
 ### PUT Method
-This method attempts to update the document specified in the URI. If the document does not yet exist it is
-created, otherwise the document is updated using the contents of the request body. In either case, the
+This method attempts to create or update the document specified in the URI. If the document does not yet exist
+it is created, otherwise the document is updated using the contents of the request body. In either case, the
 response body contains a citation to the latest version of the document.
  * **Status 201** - The document has been created and the response body contains a citation to the new document.
  * **Status 200** - The existing document was updated and the response body contains a citation to the new version.
+ * **Status 409** - The document already exists and is immutable. The response body contains a description of
+the error.
  * **Status 401** - The client making the request has **not** been authenticated and is not allowed to update
 documents. The response body contains a description of the error.
  * **Status 403** - The client making the request has been authenticated but is not allowed to update the
