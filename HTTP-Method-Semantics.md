@@ -1,4 +1,4 @@
-![Logo](docs/images/CraterDogLogo.png)
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
 
 The web service interfaces that make up the Bali Nebula™ implement strict semantics to maintain consistency
 and security across all service access points. Not every resource type belonging to every service implements
