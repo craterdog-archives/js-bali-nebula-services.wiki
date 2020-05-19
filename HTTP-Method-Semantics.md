@@ -17,11 +17,12 @@ Details of the resulting status codes and bodies for each method in each dimensi
 
 ### POST Method
 This method attempts to create a new document that is subordinate and managed by the resource specified by
-the URI. If the resource does not exist an error status is returned. Otherwise, the document is created
-using the contents of the request body.
+the URI. If the resource does not exist, or if the subordinate document already exists, an error status is 
+returned. Otherwise, the document is created using the contents of the request body.
  * **Status 201** - The document has been created and the response body contains a citation to the new document.
  * **Status 404** - The resource specified by the URI does not exist. The response body contains a description
 of the error.
+ * **Status 409** - Both the resource and the subordinate document already exist.
  * **Status 401** - The client making the request has **not** been authenticated and is not allowed to create
 new documents. The response body contains a description of the error.
 
